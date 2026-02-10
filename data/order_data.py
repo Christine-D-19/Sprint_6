@@ -11,8 +11,8 @@ ORDER_DATA = [
         "comment": "Тестовый заказ 1"
     },
     {
-        "name": "Test",
-        "surname": "User",
+        "name": "Александр",
+        "surname": "Пушкин",
         "address": "Москва, ул. Пушкина 10",
         "metro": "Сокольники",
         "phone": "+79990001122",

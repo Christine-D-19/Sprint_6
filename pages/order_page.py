@@ -6,31 +6,34 @@ from locators.order_page_locators import OrderPageLocators
 class OrderPage(BasePage):
 
     def fill_first_page(self, data: dict):
-        self.type(OrderPageLocators.NAME, data["name"])
-        self.type(OrderPageLocators.SURNAME, data["surname"])
-        self.type(OrderPageLocators.ADDRESS, data["address"])
+        with allure.step("Заполнить первую страницу заказа"):
+            self.type(OrderPageLocators.NAME, data["name"])
+            self.type(OrderPageLocators.SURNAME, data["surname"])
+            self.type(OrderPageLocators.ADDRESS, data["address"])
 
-        self.click(OrderPageLocators.METRO)
-        self.click(OrderPageLocators.METRO_OPTION(data["metro"]))
+            self.click(OrderPageLocators.METRO)
+            self.click(OrderPageLocators.METRO_OPTION(data["metro"]))
 
-        self.type(OrderPageLocators.PHONE, data["phone"])
-        self.click(OrderPageLocators.NEXT_BUTTON)
+            self.type(OrderPageLocators.PHONE, data["phone"])
+            self.click(OrderPageLocators.NEXT_BUTTON)
 
     def fill_second_page(self, data: dict):
-        self.type(OrderPageLocators.DATE, data["date"])
+        with allure.step("Заполнить вторую страницу заказа"):
+            self.type(OrderPageLocators.DATE, data["date"])
 
-        self.click(OrderPageLocators.RENT)
-        self.click(OrderPageLocators.RENT_OPTION(data["rent"]))
+            self.click(OrderPageLocators.RENT)
+            self.click(OrderPageLocators.RENT_OPTION(data["rent"]))
 
-        if data["color"] == "black":
-            self.click(OrderPageLocators.COLOR_BLACK)
-        else:
-            self.click(OrderPageLocators.COLOR_GREY)
+            with allure.step("Выбрать цвет самоката"):
+                if data["color"] == "black":
+                    self.click(OrderPageLocators.COLOR_BLACK)
+                else:
+                    self.click(OrderPageLocators.COLOR_GREY)
 
-        self.type(OrderPageLocators.COMMENT, data["comment"])
-        self.click(OrderPageLocators.ORDER_BUTTON)
-        self.click(OrderPageLocators.CONFIRM_YES)
+            self.type(OrderPageLocators.COMMENT, data["comment"])
+            self.click(OrderPageLocators.ORDER_BUTTON)
+            self.click(OrderPageLocators.CONFIRM_YES)
 
-    def is_success_modal_displayed(self) -> bool:
-        title = self.find(OrderPageLocators.SUCCESS_TITLE)
-        return title.is_displayed()
+    def success_modal_is_displayed(self) -> bool:
+        with allure.step("Проверить, что появилось окно успешного заказа"):
+            return self.find_visible(OrderPageLocators.SUCCESS_TITLE).is_displayed()

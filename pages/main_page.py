@@ -5,20 +5,22 @@ from locators.main_page_locators import MainPageLocators
 
 class MainPage(BasePage):
 
-    def click_order_top(self):
-        self.click(MainPageLocators.ORDER_BUTTON_TOP)
-
-    def click_order_bottom(self):
-        self.click(MainPageLocators.ORDER_BUTTON_BOTTOM)
+    def click_order_button(self, button_locator):
+        with allure.step("Нажать кнопку 'Заказать'"):
+            self.click(button_locator)
 
     def open_faq_answer(self, index: int):
-        self.click(MainPageLocators.FAQ_QUESTION(index))
+        with allure.step(f"Открыть вопрос FAQ #{index}"):
+            self.click(MainPageLocators.FAQ_QUESTION(index))
 
     def get_faq_answer_text(self, index: int) -> str:
-        return self.find(MainPageLocators.FAQ_ANSWER(index)).text
+        with allure.step(f"Получить текст ответа FAQ #{index}"):
+            return self.find_visible(MainPageLocators.FAQ_ANSWER(index)).text
 
     def click_scooter_logo(self):
-        self.click(MainPageLocators.SCOOTER_LOGO)
+        with allure.step("Нажать на логотип 'Самокат'"):
+            self.click(MainPageLocators.SCOOTER_LOGO)
 
     def click_yandex_logo(self):
-        self.click(MainPageLocators.YANDEX_LOGO)
+        with allure.step("Нажать на логотип 'Яндекс'"):
+            self.click(MainPageLocators.YANDEX_LOGO)
